@@ -248,13 +248,48 @@
     @media (max-width: 860px) { .preco .wrap { grid-template-columns: 1fr; gap: 36px; } }
 
     /* instalação */
-    .abas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .escolha { margin-bottom: 40px; }
+    .grupo-nome { margin: 0 0 10px; color: var(--suave); font-size: 15px; }
+    .abas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 22px; }
     .aba {
-      font: 600 16px var(--corpo); color: var(--texto); background: var(--noite-2);
-      border: 1.5px solid var(--linha); border-radius: 999px; padding: 11px 18px; cursor: pointer;
+      display: flex; align-items: center; gap: 14px; text-align: left;
+      font: 500 15px/1.3 var(--corpo); color: var(--texto); background: var(--noite-2);
+      border: 1.5px solid var(--linha); border-radius: 16px; padding: 14px 16px; cursor: pointer;
     }
-    .aba[aria-selected="true"] { background: var(--roxo); border-color: var(--roxo); }
+    .aba svg { flex: none; width: 26px; height: 26px; color: var(--lilas); }
+    .aba b { display: block; font-size: 17px; font-weight: 700; }
+    .aba small { display: block; color: var(--suave); font-size: 13.5px; margin-top: 2px; }
+    .aba:hover { border-color: var(--lilas); }
+    .aba[aria-selected="true"] { background: linear-gradient(135deg, #7C3AED, #4C1D95); border-color: #7C3AED; }
+    .aba[aria-selected="true"] svg, .aba[aria-selected="true"] small { color: #E4DAFE; }
+    @media (max-width: 600px) {
+      .abas { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .aba { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+      .aba b { font-size: 16px; }
+      .aba small { font-size: 12.5px; }
+    }
+    .painel { scroll-margin-top: 84px; }
     .painel[hidden] { display: none; }
+    .painel-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+    .painel-topo h3 { margin: 0; font: 400 clamp(26px, 3vw, 34px)/1.1 var(--display); }
+    .navega { display: flex; align-items: center; gap: 10px; }
+    .navega .conta { color: var(--suave); font-size: 15px; min-width: 8.5em; text-align: center; }
+    .navega button {
+      font: 600 15px var(--corpo); color: var(--texto); background: var(--noite-2);
+      border: 1.5px solid var(--linha); border-radius: 999px; padding: 9px 16px; cursor: pointer; white-space: nowrap;
+    }
+    .navega .prox { background: var(--roxo); border-color: var(--roxo); }
+    .navega button:disabled { opacity: .4; cursor: default; }
+    @media (max-width: 600px) {
+      .navega { width: 100%; justify-content: space-between; gap: 6px; }
+      .navega button { padding: 9px 13px; }
+      .navega .conta { min-width: 0; font-size: 14px; }
+    }
+    .tranquilo {
+      display: grid; grid-template-columns: 18px 1fr; gap: 8px; margin-top: 10px; padding: 10px 12px;
+      border-radius: 12px; background: rgba(34, 197, 94, .1); color: #CFF5DC; font-size: 14px; line-height: 1.4;
+    }
+    .tranquilo svg { width: 18px; height: 18px; color: #4ADE80; margin-top: 1px; }
     .painel aside { background: var(--noite-2); border: 1px solid var(--linha); border-radius: 18px; padding: 24px; max-width: 680px; margin-top: 26px; }
     .painel aside h3 { margin: 0 0 8px; font-size: 19px; }
     .painel aside p { margin: 0 0 12px; color: var(--suave); }
@@ -263,7 +298,7 @@
 
     /* ---------- passo a passo ilustrado ---------- */
     .trilho {
-      display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory;
+      position: relative; display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory;
       padding: 26px 6px 18px; margin: 0 -6px;
       scrollbar-width: thin; scrollbar-color: var(--linha) transparent;
     }
@@ -608,75 +643,91 @@
   <section id="instalar" aria-labelledby="t-instalar">
     <div class="wrap">
       <h2 id="t-instalar">Como instalar.</h2>
-      <p class="intro">O BIG DI TV é baixado por aqui, fora da Play Store. Por isso o aparelho mostra alguns avisos na primeira vez. Escolha o seu aparelho e siga os desenhos:</p>
+      <p class="intro">O BIG DI TV é baixado por aqui, fora da Play Store. Por isso o celular mostra alguns avisos na primeira vez. É normal, e a gente mostra cada um. Toque no seu aparelho:</p>
       <p class="sugerido" id="sugerido" aria-live="polite"></p>
 
-      <div class="abas" role="tablist" aria-label="Aparelho">
-        <button class="aba" role="tab" id="tab-android" aria-controls="p-android" aria-selected="true">Celular Android</button>
-        <button class="aba" role="tab" id="tab-samsung" aria-controls="p-samsung" aria-selected="false" tabindex="-1">Samsung</button>
-        <button class="aba" role="tab" id="tab-xiaomi" aria-controls="p-xiaomi" aria-selected="false" tabindex="-1">Xiaomi, Redmi e POCO</button>
-        <button class="aba" role="tab" id="tab-tv" aria-controls="p-tv" aria-selected="false" tabindex="-1">TV Box e Google TV</button>
-        <button class="aba" role="tab" id="tab-fire" aria-controls="p-fire" aria-selected="false" tabindex="-1">Fire TV</button>
-        <button class="aba" role="tab" id="tab-cast" aria-controls="p-cast" aria-selected="false" tabindex="-1">Transmitir para a TV</button>
+      <div class="escolha">
+        <p class="grupo-nome" id="g-celular">No celular</p>
+        <div class="abas" role="tablist" aria-labelledby="g-celular">
+          <button class="aba" role="tab" id="tab-samsung" aria-controls="p-samsung" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><b>Samsung</b><small>Galaxy A, M, S e Z</small></span></button>
+          <button class="aba" role="tab" id="tab-motorola" aria-controls="p-motorola" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><b>Motorola</b><small>Moto G, Moto E e Edge</small></span></button>
+          <button class="aba" role="tab" id="tab-xiaomi" aria-controls="p-xiaomi" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><b>Xiaomi</b><small>Redmi, POCO e Xiaomi</small></span></button>
+          <button class="aba" role="tab" id="tab-realme" aria-controls="p-realme" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><b>realme e OPPO</b><small>Linhas C, Note, A e Reno</small></span></button>
+          <button class="aba" role="tab" id="tab-android" aria-controls="p-android" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><b>Outro Android</b><small>LG, Asus, Positivo, Multilaser e outros</small></span></button>
+        </div>
+        <p class="grupo-nome" id="g-tv">Na TV</p>
+        <div class="abas" role="tablist" aria-labelledby="g-tv">
+          <button class="aba" role="tab" id="tab-tv" aria-controls="p-tv" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg><span><b>TV Box e Google TV</b><small>Android TV, TV Box e Chromecast com Google TV</small></span></button>
+          <button class="aba" role="tab" id="tab-fire" aria-controls="p-fire" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h16v6H4z"/><path d="M8 12h.01"/></svg><span><b>Fire TV</b><small>Fire TV Stick da Amazon</small></span></button>
+          <button class="aba" role="tab" id="tab-cast" aria-controls="p-cast" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 16a5 5 0 0 1 5 5M2 12a9 9 0 0 1 9 9M2 8a13 13 0 0 1 13 13"/><path d="M5 4h15a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/></svg><span><b>Transmitir do celular</b><small>Smart TV, Roku e Chromecast: nada para instalar na TV</small></span></button>
+        </div>
       </div>
 
-      <!-- Android geral -->
-      <div class="painel" id="p-android" role="tabpanel" aria-labelledby="tab-android">
-        <div class="trilho" data-guia="android"></div>
-        <p class="deslize">Arraste para o lado para ver todos os passos.</p>
+      <div class="painel" id="p-samsung" role="tabpanel" aria-labelledby="tab-samsung">
+        <div class="trilho" data-guia="samsung"></div>
         <aside>
-          <h3>Por que aparecem avisos?</h3>
-          <p>O Android avisa sobre qualquer app baixado fora da Play Store. É normal. Baixe o BIG DI TV só por esta página.</p>
+          <h3>Não achou o Bloqueador automático?</h3>
+          <p>Ele só existe nos Samsung mais novos. Em alguns aparece como Proteção automática. Se o seu não tiver nenhum dos dois, comece do passo 4.</p>
+          <p>Depois de instalar, pode ligar de novo. Só lembre de desligar outra vez quando for atualizar o app.</p>
+        </aside>
+      </div>
+
+      <div class="painel" id="p-motorola" role="tabpanel" aria-labelledby="tab-motorola" hidden>
+        <div class="trilho" data-guia="motorola"></div>
+        <aside>
+          <h3>Por que o celular avisa?</h3>
+          <p>O Android mostra esses avisos para qualquer app baixado fora da Play Store. É a proteção do próprio celular e não quer dizer que o app tem vírus. Baixe o BIG DI TV só por esta página.</p>
           <a class="btn btn-principal" data-link="apk" href="#">Baixar o app</a>
         </aside>
       </div>
 
-      <!-- Samsung -->
-      <div class="painel" id="p-samsung" role="tabpanel" aria-labelledby="tab-samsung" hidden>
-        <div class="trilho" data-guia="samsung"></div>
-        <p class="deslize">Arraste para o lado para ver todos os passos.</p>
-        <aside>
-          <h3>Não achou o Bloqueador automático?</h3>
-          <p>Ele só existe nos Samsung mais novos. Se o seu não tiver, pule os passos 3 a 6.</p>
-        </aside>
-      </div>
-
-      <!-- Xiaomi -->
       <div class="painel" id="p-xiaomi" role="tabpanel" aria-labelledby="tab-xiaomi" hidden>
         <div class="trilho" data-guia="xiaomi"></div>
-        <p class="deslize">Arraste para o lado para ver todos os passos.</p>
         <aside>
-          <h3>Os nomes podem mudar um pouco</h3>
-          <p>Cada versão do sistema da Xiaomi escreve os botões de um jeito. Procure o botão com o mesmo sentido: permitir, continuar ou instalar.</p>
+          <h3>A Xiaomi pede a conta?</h3>
+          <p>Alguns modelos pedem para entrar na conta Xiaomi antes de instalar app de fora da loja. Entre com a sua conta e repita o passo da instalação.</p>
+          <p>Travou em algum passo? Chame no <a data-link="whats" href="#">WhatsApp</a> e mande um print da tela.</p>
         </aside>
       </div>
 
-      <!-- TV -->
+      <div class="painel" id="p-realme" role="tabpanel" aria-labelledby="tab-realme" hidden>
+        <div class="trilho" data-guia="realme"></div>
+        <aside>
+          <h3>Os nomes podem mudar um pouco</h3>
+          <p>Cada versão do Android escreve os botões de um jeito. Procure o botão com o mesmo sentido: permitir, continuar, instalar mesmo assim.</p>
+          <p>Travou em algum passo? Chame no <a data-link="whats" href="#">WhatsApp</a> e mande um print da tela.</p>
+        </aside>
+      </div>
+
+      <div class="painel" id="p-android" role="tabpanel" aria-labelledby="tab-android" hidden>
+        <div class="trilho" data-guia="android"></div>
+        <aside>
+          <h3>Os nomes podem mudar um pouco</h3>
+          <p>Cada versão do Android escreve os botões de um jeito. Procure o botão com o mesmo sentido: permitir, continuar, instalar mesmo assim.</p>
+          <p>Travou em algum passo? Chame no <a data-link="whats" href="#">WhatsApp</a> e mande um print da tela.</p>
+        </aside>
+      </div>
+
       <div class="painel" id="p-tv" role="tabpanel" aria-labelledby="tab-tv" hidden>
         <div class="trilho" data-guia="tv"></div>
-        <p class="deslize">Arraste para o lado para ver todos os passos.</p>
         <aside>
           <h3>Código para o Downloader</h3>
           <p class="codigo-downloader" data-cfg="downloaderCode">9218535</p>
           <p>Sem Downloader? Copie o arquivo do app para um pendrive, coloque na TV e abra pelo gerenciador de arquivos.</p>
-          <p>TV Samsung e LG não instalam o app, mas recebem a transmissão do celular. Veja a aba “Transmitir para a TV”.</p>
+          <p>TV Samsung e LG não instalam o app, mas recebem a transmissão do celular. Veja “Transmitir do celular”.</p>
         </aside>
       </div>
 
-      <!-- Fire TV -->
       <div class="painel" id="p-fire" role="tabpanel" aria-labelledby="tab-fire" hidden>
         <div class="trilho" data-guia="fire"></div>
-        <p class="deslize">Arraste para o lado para ver todos os passos.</p>
         <aside>
           <h3>Código para o Downloader</h3>
           <p class="codigo-downloader" data-cfg="downloaderCode">9218535</p>
         </aside>
       </div>
 
-      <!-- Chromecast -->
       <div class="painel" id="p-cast" role="tabpanel" aria-labelledby="tab-cast" hidden>
         <div class="trilho" data-guia="cast"></div>
-        <p class="deslize">Arraste para o lado para ver todos os passos.</p>
         <aside>
           <h3>Dicas para a sua TV</h3>
           <p>Na primeira vez, algumas Smart TVs perguntam se você permite a conexão do celular. Aceite com o controle da TV.</p>
@@ -768,10 +819,17 @@
       t.tabIndex = ativa ? 0 : -1;
       document.getElementById(t.getAttribute("aria-controls")).hidden = !ativa;
     });
+    const painel = document.getElementById(tab.getAttribute("aria-controls"));
+    painel.dispatchEvent(new Event("mostrar"));
     if (focar) tab.focus();
   }
   tabs.forEach((t, i) => {
-    t.addEventListener("click", () => selecionar(t, false));
+    t.addEventListener("click", () => {
+      selecionar(t, false);
+      const painel = document.getElementById(t.getAttribute("aria-controls"));
+      const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      painel.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
+    });
     t.addEventListener("keydown", e => {
       if (e.key === "ArrowRight") selecionar(tabs[(i + 1) % tabs.length], true);
       if (e.key === "ArrowLeft") selecionar(tabs[(i - 1 + tabs.length) % tabs.length], true);
@@ -823,13 +881,20 @@
           <span class="alvo baixo" style="display:inline-flex;border-radius:12px"><span class="chave ${p.ligado ? "on" : ""}"></span></span></div></div></div>`,
       instalar: () => `<div class="tela">${sb()}<div class="centro">${app()}<h4>BIG DI TV</h4><p>Deseja instalar este app?</p></div>
           <div class="rodape-bts">${bt("Cancelar")}${bt("*Instalar")}</div></div>`,
-      protect: () => `<div class="tela">${sb()}${fundo}<div class="veu"><div class="dlg">
-          <div class="ico">${SVG.escudo}</div><h4>Play Protect</h4><p>Este app ainda não foi verificado.</p>
-          <p style="margin-bottom:4px"><b style="color:#6750A4">Mais detalhes ˅</b></p>
-          ${bt("*Instalar mesmo assim", "inteiro baixo")}<div class="bts" style="margin-top:6px">${bt("OK")}</div></div></div></div>`,
-      verificacao: () => `<div class="tela">${sb()}<div class="centro"><div class="ico" style="width:40px;height:40px;color:#16A34A">${SVG.escudo}</div>
-          <h4>Verificação de segurança</h4><p>Nenhum risco encontrado no BIG DI TV.</p></div>
-          <div style="padding:0 14px 18px"><span class="bt cheio inteiro alvo">Continuar instalação (5)</span></div></div>`,
+      verificacao: (p) => `<div class="tela">${sb()}<div class="centro"><div class="ico" style="width:40px;height:40px;color:#16A34A">${SVG.escudo}</div>
+          <h4>${p.titulo || "Verificação de segurança"}</h4><p>${p.texto || "Nenhum risco encontrado no BIG DI TV."}</p></div>
+          <div style="padding:0 14px 18px"><span class="bt cheio inteiro alvo">${p.botao || "Continuar instalação (5)"}</span></div></div>`,
+      analisar: (p) => `<div class="tela">${sb()}${fundo}<div class="veu"><div class="dlg">
+          <div class="ico">${SVG.escudo}</div><h4>Analisar o app?</h4>
+          <p>O Play Protect recomenda analisar este app antes de instalar.</p>
+          ${p.aberto
+            ? `<p style="margin:-4px 0 4px;color:#6750A4;font-weight:700">Mais detalhes ˄</p>
+               <p style="margin-bottom:2px">O app foi baixado fora da Play Store.</p>
+               ${bt("*Instalar mesmo assim", "inteiro baixo")}
+               <div class="bts" style="margin-top:30px">${bt("Cancelar")}${bt("Analisar app", "cheio")}</div>`
+            : `<p style="margin:-2px 0 24px"><span class="bt alvo baixo" style="padding:3px 6px;margin-left:-6px">Mais detalhes ˅</span></p>
+               <div class="bts">${bt("Cancelar")}${bt("Analisar app", "cheio")}</div>`}
+          </div></div></div>`,
       home: () => `<div class="tela">${sb()}<div class="grade-apps">
           <span></span><span></span><span></span><span></span><span></span><span></span>
           <div class="alvo baixo" style="border-radius:12px">${app()}<em>BIG DI TV</em></div>
@@ -875,35 +940,38 @@
 
     const BLOQUEIO = { tela: "dialogo", icone: "escudo", texto: "Por segurança, seu celular não tem permissão para instalar apps desconhecidos desta fonte.", botoes: ["Cancelar", "*Configurações"] };
 
+    const CHROME = { tela: "dialogo", icone: "down", titulo: "Baixar arquivo mesmo assim?", texto: "Este tipo de arquivo pode danificar o dispositivo. BIG-DI-TV.apk", botoes: ["Cancelar", "*Baixar mesmo assim"] };
+    const TRANQUILO = "Fique tranquilo: esse aviso aparece para todo app baixado fora da Play Store. É a proteção do celular, não quer dizer que o app tem vírus.";
+
+    /* Caminho comum dos celulares Android. [meio] entra antes do Play Protect. */
+    const CELULAR = (pasta, meio = [], instalar = true) => [
+      { tela: "site", txt: "Toque em <b>Baixar o app</b>, aqui nesta página." },
+      { ...CHROME, txt: "O celular pergunta se quer baixar. Toque em <b>Baixar mesmo assim</b>.", ok: true },
+      { tela: "notificacao", txt: `Quando terminar, toque em <b>Abrir</b>. Se o aviso sumiu, abra em <b>${pasta}</b>.` },
+      { ...BLOQUEIO, txt: "Aparece um aviso de segurança. Toque em <b>Configurações</b>.", ok: true },
+      { tela: "chave", titulo: "Instalar apps desconhecidos", app: "Chrome", item: "Permitir desta fonte", ligado: true, txt: "Ligue <b>Permitir desta fonte</b> e volte." },
+      ...(instalar ? [{ tela: "instalar", txt: "Toque em <b>Instalar</b>." }] : []),
+      ...meio,
+      { tela: "analisar", txt: "O Play Protect pergunta se quer analisar o app. Não precisa: toque em <b>Mais detalhes</b>, em cima dos botões.", ok: true },
+      { tela: "analisar", aberto: true, txt: "Abre mais uma opção. Toque em <b>Instalar mesmo assim</b>." },
+      { tela: "home", txt: "Pronto! Abra o <b>BIG DI TV</b> e coloque a sua lista." }
+    ];
+
     const GUIAS = {
-      android: [
-        { tela: "site", txt: "Toque em <b>Baixar o app</b>, aqui nesta página." },
-        { tela: "dialogo", titulo: "Baixar mesmo assim?", texto: "Este tipo de arquivo pode prejudicar o dispositivo.", botoes: ["Cancelar", "*Baixar mesmo assim"], txt: "Se o Chrome avisar, toque em <b>Baixar mesmo assim</b>." },
-        { tela: "notificacao", txt: "Quando terminar, toque em <b>Abrir</b> (ou procure em <b>Arquivos › Downloads</b>)." },
-        { ...BLOQUEIO, txt: "Aparece um aviso de segurança. Toque em <b>Configurações</b>." },
-        { tela: "chave", titulo: "Instalar apps desconhecidos", app: "Chrome", item: "Permitir desta fonte", ligado: true, txt: "Ligue <b>Permitir desta fonte</b> e volte." },
-        { tela: "instalar", txt: "Toque em <b>Instalar</b>." },
-        { tela: "protect", txt: "Se o Play Protect perguntar, toque em <b>Mais detalhes</b> e depois em <b>Instalar mesmo assim</b>." },
-        { tela: "home", txt: "Pronto! Abra o <b>BIG DI TV</b> e coloque a sua lista." }
-      ],
       samsung: [
-        { tela: "site", txt: "Toque em <b>Baixar o app</b>, aqui nesta página, e confirme o download." },
-        { tela: "arquivos", titulo: "Meus Arquivos › Downloads", txt: "Abra o arquivo em <b>Meus Arquivos › Downloads</b>." },
-        { tela: "dialogo", icone: "escudo", titulo: "Bloqueado pelo Bloqueador automático", texto: "Para instalar este app, desligue o Bloqueador automático.", botoes: ["*OK"], txt: "Se aparecer este aviso, toque em <b>OK</b>. Vamos desligar o bloqueador." },
-        { tela: "lista", titulo: "Configurações", itens: ["Conexões", "Notificações", "Tela", "*Segurança e privacidade", "Bateria"], txt: "Abra as <b>Configurações</b> do celular e toque em <b>Segurança e privacidade</b>." },
-        { tela: "lista", titulo: "Segurança e privacidade", itens: ["Status de segurança", "Biometria", "*Bloqueador automático", "Privacidade"], txt: "Toque em <b>Bloqueador automático</b>." },
-        { tela: "chave", titulo: "Bloqueador automático", item: "Bloqueador automático", dica: "Desligado", ligado: false, txt: "<b>Desligue</b> o Bloqueador automático. Depois de instalar, pode ligar de novo." },
-        { tela: "chave", titulo: "Instalar apps desconhecidos", app: "Meus Arquivos", item: "Permitir desta fonte", ligado: true, txt: "Abra o arquivo de novo, toque em <b>Configurações</b> e ligue <b>Permitir desta fonte</b>." },
-        { tela: "instalar", txt: "Toque em <b>Instalar</b>. Pronto!" }
+        { tela: "lista", titulo: "Configurações", itens: ["Conexões", "Tela", "Bateria", "*Segurança e privacidade", "Apps"], txt: "Antes de baixar, abra as <b>Configurações</b> do celular e toque em <b>Segurança e privacidade</b>." },
+        { tela: "lista", titulo: "Segurança e privacidade", itens: ["Status de segurança", "Biometria", "*Bloqueador automático", "Privacidade"], txt: "Toque em <b>Bloqueador automático</b>. Em alguns modelos o nome é <b>Proteção automática</b>." },
+        { tela: "chave", titulo: "Bloqueador automático", item: "Bloqueador automático", dica: "Desligado", ligado: false, txt: "<b>Desligue</b>. Ele barra qualquer app de fora da Play Store. Depois de instalar, pode ligar de novo." },
+        ...CELULAR("Meus Arquivos › Downloads")
       ],
-      xiaomi: [
-        { tela: "site", txt: "Toque em <b>Baixar o app</b>, aqui nesta página." },
-        { tela: "notificacao", txt: "Toque em <b>Abrir</b> (ou abra pelo <b>Gerenciador de arquivos</b>)." },
-        { ...BLOQUEIO, txt: "No aviso de segurança, toque em <b>Configurações</b>." },
-        { tela: "chave", titulo: "Instalar apps desconhecidos", app: "Gerenciador de arquivos", item: "Permitir desta fonte", ligado: true, txt: "Ligue <b>Permitir desta fonte</b> e volte." },
-        { tela: "verificacao", txt: "O Xiaomi faz uma verificação. Espere a contagem e toque em <b>Continuar instalação</b> (ou <b>Instalar mesmo assim</b>)." },
-        { tela: "home", txt: "Pronto! Abra o <b>BIG DI TV</b>. Se pedir a conta Xiaomi, entre com ela e repita o passo 4." }
-      ],
+      motorola: CELULAR("Arquivos › Downloads"),
+      xiaomi: CELULAR("Gerenciador de arquivos › Downloads", [
+        { tela: "verificacao", txt: "A Xiaomi faz uma verificação. Espere a contagem e toque em <b>Continuar instalação</b>.", ok: true }
+      ], false),
+      realme: CELULAR("Gerenciador de arquivos › Downloads", [
+        { tela: "verificacao", titulo: "Instalação segura", texto: "Verificação concluída.", botao: "Instalar", txt: "O celular faz uma verificação. Espere terminar e toque em <b>Instalar</b>. Se pedir, digite a senha da tela.", ok: true }
+      ]),
+      android: CELULAR("Arquivos › Downloads"),
       tv: [
         { tela: "tvloja", txt: "Na loja de apps da TV, procure <b>Downloader</b> e instale." },
         { tela: "tvsobre", txt: "Em <b>Configurações › Sistema › Sobre</b>, clique 7 vezes em <b>Build do Android TV OS</b>. Na TV Box comum: <b>Configurações › Sobre › Número da versão</b>." },
@@ -935,20 +1003,83 @@
           ? `<div class="tvm" aria-hidden="true"><div class="moldura">${TELAS[p.tela](p)}</div></div>`
           : `<div class="fone" aria-hidden="true">${TELAS[p.tela](p)}</div>`;
         return `<figure class="passo-v${tv ? " largo" : ""}" role="listitem">${desenho}
-          <figcaption><span class="num">${i + 1}</span>${p.txt}</figcaption></figure>`;
+          <figcaption><span class="num">${i + 1}</span>${p.txt}${p.ok ? `<span class="tranquilo">${SVG.escudo}<span>${TRANQUILO}</span></span>` : ""}</figcaption></figure>`;
       }).join("");
+    });
+
+    /* Título, "Passo X de N" e botões Voltar / Próximo passo em cada guia */
+    const suave = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    document.querySelectorAll(".painel").forEach((painel) => {
+      const trilho = painel.querySelector(".trilho");
+      const tab = document.getElementById(painel.getAttribute("aria-labelledby"));
+      if (!trilho || !tab) return;
+      const nome = tab.querySelector("b").textContent;
+      const topo = document.createElement("div");
+      topo.className = "painel-topo";
+      topo.innerHTML = `<h3>${nome}: passo a passo</h3>
+        <div class="navega"><button type="button" class="ant">Voltar</button>
+        <span class="conta" aria-live="polite"></span>
+        <button type="button" class="prox">Próximo passo</button></div>`;
+      painel.insertBefore(topo, trilho);
+      const passos = [...trilho.children];
+      const conta = topo.querySelector(".conta");
+      const ant = topo.querySelector(".ant");
+      const prox = topo.querySelector(".prox");
+      const pad = 6;
+      const visiveis = () => {
+        const ini = trilho.scrollLeft, fim = ini + trilho.clientWidth;
+        let primeiro = 0, ultimo = 0;
+        passos.forEach((f, k) => {
+          if (f.offsetLeft - pad <= ini + 8) primeiro = k;
+          if (f.offsetLeft + f.offsetWidth <= fim + 8) ultimo = k;
+        });
+        return [primeiro, Math.max(primeiro, ultimo)];
+      };
+      const atualiza = () => {
+        if (!trilho.clientWidth) return;
+        const [a, b] = visiveis();
+        const n = passos.length;
+        conta.textContent = a === b ? `Passo ${a + 1} de ${n}` : `Passos ${a + 1} a ${b + 1} de ${n}`;
+        ant.disabled = trilho.scrollLeft <= 4;
+        prox.disabled = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 4;
+      };
+      const ir = (k) => {
+        const alvo = passos[Math.max(0, Math.min(passos.length - 1, k))];
+        trilho.scrollTo({ left: alvo.offsetLeft - pad, behavior: suave });
+      };
+      ant.addEventListener("click", () => ir(visiveis()[0] - 1));
+      prox.addEventListener("click", () => ir(visiveis()[0] + 1));
+      let pedido = 0;
+      trilho.addEventListener("scroll", () => {
+        cancelAnimationFrame(pedido);
+        pedido = requestAnimationFrame(atualiza);
+      }, { passive: true });
+      painel.addEventListener("mostrar", atualiza);
+      addEventListener("resize", atualiza);
+      atualiza();
     });
   })();
 
   /* Abre o guia do aparelho de quem está vendo a página */
-  (function detectarAparelho() {
+  (async function detectarAparelho() {
     const ua = navigator.userAgent;
+    let modelo = "";
+    try {
+      // O Chrome novo esconde o modelo no texto do navegador; pede direto.
+      if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+        modelo = (await navigator.userAgentData.getHighEntropyValues(["model"])).model || "";
+      }
+    } catch (e) { /* sem modelo: usa só o texto do navegador */ }
+    const tudo = `${ua} ${modelo}`;
+    const android = /Android/i.test(ua);
     let id = null, nome = "";
     if (/AFT[A-Z]|Fire TV/i.test(ua)) { id = "tab-fire"; nome = "Fire TV"; }
     else if (/Android TV|GoogleTV|BRAVIA|\bTV\b.*Android|Android.*\bTV\b/i.test(ua)) { id = "tab-tv"; nome = "TV"; }
-    else if (/Android/i.test(ua) && /SM-|Samsung/i.test(ua)) { id = "tab-samsung"; nome = "Samsung"; }
-    else if (/Android/i.test(ua) && /Redmi|POCO|Xiaomi|\bMi\b|M2\d{3}/i.test(ua)) { id = "tab-xiaomi"; nome = "Xiaomi"; }
-    else if (/Android/i.test(ua)) { id = "tab-android"; nome = "Android"; }
+    else if (android && /SM-|Samsung|Galaxy/i.test(tudo)) { id = "tab-samsung"; nome = "Samsung"; }
+    else if (android && /\bmoto|motorola|\bXT\d{4}/i.test(tudo)) { id = "tab-motorola"; nome = "Motorola"; }
+    else if (android && /Redmi|POCO|Xiaomi|\bMi\b|\bM2\d{3}|\b2\d{3}[0-9A-Z]{4,}\b/i.test(tudo)) { id = "tab-xiaomi"; nome = "Xiaomi"; }
+    else if (android && /RMX\d|CPH\d|realme|OPPO/i.test(tudo)) { id = "tab-realme"; nome = "realme ou OPPO"; }
+    else if (android) { id = "tab-android"; nome = "Android"; }
     if (id) {
       selecionar(document.getElementById(id), false);
       document.getElementById("sugerido").textContent = `Abrimos o passo a passo para ${nome}, que parece ser o seu aparelho.`;
