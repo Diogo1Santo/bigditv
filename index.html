@@ -1,6 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <!-- Google Analytics: conta as visitas do site.
+       Os cookies só ligam se a pessoa tocar em "Aceitar" no aviso. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var ok = false;
+      try { ok = localStorage.getItem("cookies") === "sim"; } catch (e) {}
+      gtag("consent", "default", {
+        ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+        analytics_storage: ok ? "granted" : "denied"
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NSTGK24B"></script>
+  <script>
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BIG DI TV - do celular para a TV: Chromecast, Roku e Smart TVs</title>
@@ -430,6 +448,14 @@
     footer { padding: 48px 0 64px; border-top: 1px solid var(--linha); color: var(--suave); font-size: 15px; }
     footer .wrap { display: grid; gap: 14px; }
     footer p { margin: 0; max-width: 80ch; }
+
+    /* aviso de cookies */
+    .cookies { position: fixed; z-index: 20; left: 12px; right: 12px; bottom: 12px; max-width: 560px; margin-inline: auto; padding: 14px 16px; background: var(--tela); border: 1px solid var(--linha); border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font-size: 15px; line-height: 1.4; }
+    .cookies[hidden] { display: none; }
+    .cookies p { margin: 0; flex: 1 1 260px; }
+    .cookies div { display: flex; gap: 8px; }
+    .cookies button { font: 600 15px/1 var(--corpo); min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--lilas); background: transparent; color: var(--texto); cursor: pointer; }
+    .link-botao { font: inherit; padding: 0; border: 0; background: none; color: var(--lilas); text-decoration: underline; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -764,8 +790,17 @@
     <a class="logo-g" href="#" aria-label="BIG DI TV, voltar ao início"><span class="grafite" role="img" aria-label="BIG DI TV"></span></a>
     <p>O BIG DI TV é um reprodutor de mídia. Ele não fornece, vende nem indica canais, filmes, séries ou listas. O conteúdo é adicionado pelo próprio usuário, que é responsável por ele e deve usar apenas listas que tem direito de acessar.</p>
     <p>Suporte: <a data-link="whats" href="#">WhatsApp <span data-cfg="whatsShown">(67) 98207-1401</span></a> ou <a href="mailto:diogo1santo@hotmail.com">diogo1santo@hotmail.com</a></p>
+    <p><button type="button" class="link-botao" id="mudar-cookies">Escolha de cookies</button></p>
   </div>
 </footer>
+
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies do Google Analytics só para contar as visitas do site.</p>
+  <div>
+    <button type="button" data-cookies="nao">Recusar</button>
+    <button type="button" data-cookies="sim">Aceitar</button>
+  </div>
+</div>
 
 <script>
   // Nome pequeno no topo só aparece depois que o grande sai da tela.
@@ -1094,6 +1129,23 @@
     const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
     setTimeout(() => cena.classList.add("ligada"), reduzir ? 0 : 1500);
   });
+
+  /* Aviso de cookies: guarda a escolha e avisa o Google Analytics */
+  (function () {
+    const aviso = document.getElementById("cookies");
+    let escolha = null;
+    try { escolha = localStorage.getItem("cookies"); } catch (e) {}
+    aviso.hidden = escolha === "sim" || escolha === "nao";
+    aviso.addEventListener("click", e => {
+      const b = e.target.closest("[data-cookies]");
+      if (!b) return;
+      const sim = b.dataset.cookies === "sim";
+      try { localStorage.setItem("cookies", sim ? "sim" : "nao"); } catch (err) {}
+      gtag("consent", "update", { analytics_storage: sim ? "granted" : "denied" });
+      aviso.hidden = true;
+    });
+    document.getElementById("mudar-cookies").addEventListener("click", () => { aviso.hidden = false; });
+  })();
 </script>
 </body>
 </html>
